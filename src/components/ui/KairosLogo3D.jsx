@@ -231,8 +231,9 @@ export function KairosLogo3D({ size = 440 }) {
       <Canvas
         style={{ position: 'relative', zIndex: 1 }}
         camera={{ position: [0, 0, 4.2], fov: 42 }}
-        dpr={[1, 2]}
-        gl={{ antialias: true, alpha: true }}
+        dpr={[1, 1.5]}
+        performance={{ min: 0.5 }}
+        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       >
         <Suspense fallback={null}>
           <Scene />

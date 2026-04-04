@@ -25,8 +25,23 @@ export const Navbar = () => {
       const { data: { user } } = await supabase.auth.getUser();
       setUser(user);
       if (user) {
-        const { data: prof } = await supabase.from('profiles').select('username').eq('id', user.id).single();
-        setProfile(prof);
+      try {
+        const { data: prof, error: profError } = await supabase
+          .from('profiles')
+          .select('username')
+          .eq('id', user.id)
+          .single();
+        
+        if (profError) {
+          console.warn('[Navbar] Profile fetch error (expected if table is empty):', profError.message);
+          setProfile(null);
+        } else {
+          setProfile(prof);
+        }
+      } catch (err) {
+        console.error('[Navbar] Unexpected error loading profile:', err);
+        setProfile(null);
+      }
       }
     };
     loadUser();

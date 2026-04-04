@@ -60,9 +60,8 @@ export default function SignUpPage() {
     if (data?.user && !data?.session) {
       setLoading(false);
       setInfo(
-        '⚠️ Email confirmation is enabled in your Supabase project. ' +
-        'Go to Supabase → Authentication → Providers → Email → turn OFF "Confirm email", then try again. ' +
-        'Or: your account was created — ask your admin to confirm it manually.'
+        '⚠️ ACTION REQUIRED: Email confirmation is enabled in your Supabase project. ' +
+        'Go to Supabase → Authentication → Providers → Email → turn OFF "Confirm email", then try signing up again.'
       );
       return;
     }

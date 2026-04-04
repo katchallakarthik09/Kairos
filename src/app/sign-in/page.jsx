@@ -28,7 +28,7 @@ export default function SignInPage() {
       const msg = authError.message.toLowerCase();
       if (msg.includes('email not confirmed') || msg.includes('not confirmed')) {
         setError(
-          'Your account needs email confirmation. Go to Supabase → Authentication → Providers → Email → turn OFF "Confirm email", then sign up again.'
+          '⚠️ ACTION REQUIRED: Email confirmation is enabled in your Supabase project. Go to Supabase → Authentication → Providers → Email → turn OFF "Confirm email", then try signing up again.'
         );
       } else if (msg.includes('invalid login') || msg.includes('invalid credentials') || msg.includes('wrong password')) {
         setError('Incorrect username or password. Please try again.');
